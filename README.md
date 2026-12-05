@@ -368,4 +368,24 @@ local afkBtn = MakeButton(TabVisual, "Anti-AFK", "Não é kickado por inatividad
     afkBtn.BackgroundColor3 = on and COLORS.SUCCESS or COLORS.PANEL_LIGHT
 end)
 
-MakeButton(TabVisual, "Esconder UI", "Escon
+MakeButton(TabVisual, "Esconder UI", "Esconde o hub (clica no canto pra voltar)", function()
+    Card.Visible = false
+    local restore = New("TextButton", {
+        BackgroundColor3 = COLORS.PANEL, BackgroundTransparency = 0.3, BorderSizePixel = 0,
+        Position = UDim2.new(0, 10, 0, 10), Size = UDim2.new(0, 100, 0, 30),
+        Font = Enum.Font.GothamBold, Text = "❄ Mostrar Hub", TextColor3 = COLORS.ACCENT, TextSize = 11,
+        ZIndex = 200, Parent = SG,
+        Children = { New("UICorner", { CornerRadius = UDim.new(0, 6) }), New("UIStroke", { Color = COLORS.STROKE, Transparency = 0.3, Thickness = 1 }) }
+    })
+    restore.MouseButton1Click:Connect(function() Card.Visible = true; restore:Destroy() end)
+end)
+
+MakeButton(TabSocial, "💬 Entrar no Discord", CONFIG.DISCORD_INVITE, function()
+    pcall(function()
+        if setclipboard then setclipboard(CONFIG.DISCORD_INVITE); Notify(CONFIG.HUB_NAME, "Link do Discord copiado!", 3)
+        else Notify(CONFIG.HUB_NAME, CONFIG.DISCORD_INVITE, 5) end
+    end)
+end)
+
+ShowTab("Info")
+Notify(CONFIG.HUB_NAME, "Hub carregado! Dono: " .. CONFIG.OWNER, 5)
